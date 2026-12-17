@@ -41,6 +41,10 @@ Open http://localhost:3000. The SQLite database is created automatically at `./d
 | `pnpm db:migrate` | Apply migrations to the file DB (also happens automatically on app start) |
 | `pnpm db:studio` | Browse the database with Drizzle Studio |
 
+## Deploy
+
+Pushes to `main` build `ghcr.io/mikaeledebro/boka:<sha>` (`.github/workflows/image.yml`). The homelab cluster runs it via Flux (`kubernetes/apps/boka` in the homelab repo): bump the image tag there to deploy. The database lives at `/data/boka.db` on a PVC.
+
 ## Bokio
 
 The app talks to the Bokio CompanyAPI (`https://api.bokio.se/v1/companies/{companyId}`). Put `BOKIO_TOKEN` and `BOKIO_COMPANY_ID` in `.env`. The company id is in the URL when you are logged in to Bokio. Secrets are never stored in the database.
